@@ -130,7 +130,7 @@ renderer rows:
 Consumer migration and fallback
 -------------------------------
 
-A consumer migration should remain incremental:
+The consumer migration was implemented incrementally and retains this ownership sequence:
 
 1. Keep the existing dictionary loaders, normalization, and ``.student-lab-layout.json`` handling.
 2. Project each application section into neutral logical rows or list items.
@@ -145,7 +145,10 @@ migration must preserve section identity and order, persisted-state meanings, co
 ``no-color`` operation, ANSI-independent geometry, the responsive breakpoint, modifier-free
 commands, and a consumer-owned fallback.
 
-Raw-dictionary projection tests, persisted JSON round trips, invalid-file recovery, command
-mapping, rollout policy, and manual Windows/Linux integration evidence belong in the consumer
-repository under a separately authorized issue and pull request.  Library tests never import,
-vendor, or check out that repository.
+Consumer PR `#489 <https://github.com/TheBitPoets/2cornot2c/pull/489>`__ records projection and
+responsive-frame evidence. PR `#493 <https://github.com/TheBitPoets/2cornot2c/pull/493>`__ records
+CLI selection, layout-state, resize, and fallback evidence. PR `#495
+<https://github.com/TheBitPoets/2cornot2c/pull/495>`__ records the no-skip Windows/Linux Python
+3.11--3.13 matrix, and PR `#567 <https://github.com/TheBitPoets/2cornot2c/pull/567>`__ closes the
+consumer documentation trace. Library tests never import, vendor, or check out that repository;
+the hosted CI result is automated evidence, not a new manual real-terminal session.

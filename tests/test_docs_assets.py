@@ -190,19 +190,25 @@ def test_phase_4_evidence_index_references_existing_files() -> None:
     assert all((ROOT / relative_path).is_file() for relative_path in referenced_paths)
 
 
-def test_phase_4_evidence_records_provenance_and_pending_consumer_work() -> None:
-    """Keep library proof separate from consumer integration that has not run."""
+def test_phase_4_evidence_records_completed_consumer_work() -> None:
+    """Keep completed consumer proof exact and separate from library-owned evidence."""
 
     document = PHASE_4_EVIDENCE_INDEX.read_text(encoding="utf-8")
-    handoff = document.split("Consumer evidence handoff", 1)[1]
+    consumer = document.split("Consumer evidence", 1)[1].split("Release boundary", 1)[0]
 
     assert "phase4-v2" in document
     assert "dbc36eabbb47562a2977597da833e092dec9f2b4" in document
     assert "7a538d2edd1dca44c8f062888f508845f3441f1c" in document
     assert all(f"pull/{number}" in document for number in (44, 46, 48))
-    assert handoff.count("\n     - PENDING\n") == 6
-    assert "Automated PASS" not in handoff
-    assert "CI PASS" not in handoff
+    assert consumer.count("\n     - Automated PASS\n") == 4
+    assert consumer.count("\n     - Consumer CI PASS\n") == 2
+    assert "PENDING" not in consumer
+    assert all(f"pull/{number}" in consumer for number in (489, 493, 495, 567))
+    assert "221d93780b30276160820a4b13fc4fc38a744d96" in consumer
+    assert "852e3a0834f75f88da68f6ee6688878ff1015796" in consumer
+    assert "a626417ec822eaf7cd1f4b2d6ba4058488968534" in consumer
+    assert "0bebc0a895bef564a55ca5256e1ceb98d9f5192e" in consumer
+    assert consumer.count("30176994325") == 4
 
 
 def test_phase_3_manual_evidence_is_complete() -> None:

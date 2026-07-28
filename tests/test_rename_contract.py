@@ -173,7 +173,7 @@ def test_migration_guide_is_reachable() -> None:
     assert "m.version('utui') == '0.3.0'" not in migration_guide
     assert "python -m pip install ." in migration_guide
     assert (
-        "python -m pip install path/to/utui-0.3.0-py3-none-any.whl"
+        "python -m pip install path/to/utui-0.4.0-py3-none-any.whl"
         in migration_guide
     )
 

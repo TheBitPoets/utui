@@ -10,7 +10,7 @@ sys.path.insert(0, str(ROOT / "src"))
 
 project = "utui"
 author = "TheBitPoets"
-release = "0.3.0"
+release = "0.4.0"
 
 extensions = [
     "sphinx.ext.autodoc",

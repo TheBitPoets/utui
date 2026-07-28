@@ -42,14 +42,16 @@ add an overlay hierarchy, dimming, callbacks, or hidden close behavior.
 Student TUI adapter
 -------------------
 
-The future adapter lives in ``2cornot2c``, not in this package. It maps assignment-detail,
+The completed adapter lives in ``2cornot2c``, not in this package. It maps assignment-detail,
 workspace, activity, allowed-help, help-request, report, test, grading, runner, and quick-guide
 dictionaries to widgets. Existing ``.student-lab-layout.json`` state remains owned by the
 application.
 
-The adapter must be compatible with ``scripts/student_lab_layout.py`` and preserve its ASCII,
-optional ANSI, responsive, and Windows/Linux behavior. No application code or data model is copied
-into this library.
+Consumer PRs `#489 <https://github.com/TheBitPoets/2cornot2c/pull/489>`__, `#493
+<https://github.com/TheBitPoets/2cornot2c/pull/493>`__, and `#495
+<https://github.com/TheBitPoets/2cornot2c/pull/495>`__ record compatibility with
+``scripts/student_lab_layout.py``, ASCII fallback, optional ANSI, responsive behavior, and
+Windows/Linux CI. No application code or data model is copied into this library.
 
 Phase design records
 --------------------
