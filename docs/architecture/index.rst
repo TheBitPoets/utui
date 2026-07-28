@@ -65,4 +65,5 @@ Phase design records
    phase-3-verification
    phase-4-adapter-contracts
    phase-4-verification
+   text-view-contract
    utui-rename-contract
