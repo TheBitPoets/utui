@@ -35,7 +35,7 @@ to this project:
    python -m pip install .
 
    # Or from the approved wheel:
-   python -m pip install path/to/utui-0.3.0-py3-none-any.whl
+   python -m pip install path/to/utui-0.4.0-py3-none-any.whl
 
 Verify the new identity and the absence of the old one:
 
@@ -66,8 +66,7 @@ otherwise unchanged from 0.3.0.
 Rollback boundary
 -----------------
 
-Before consumer adoption or publication of version 0.4.0, maintainers can
-revert the code migration with a normal commit.  Do not create a new GitHub
-repository under the old name: doing so would break GitHub's repository
-redirect.  After consumer adoption, restoring the old import silently is not
-a supported rollback.
+Consumer adoption now uses the ``utui`` identity, so restoring the old import
+silently is not a supported rollback.  Corrective releases must retain the
+``utui`` distribution and import name.  Do not create a new GitHub repository
+under the old name: doing so would break GitHub's repository redirect.

@@ -109,8 +109,9 @@ Formal milestone closeout and `v0.3.0` publication are tracked by
 
 **Internal target:** 2026-09-18. **GitHub due date:** 2026-09-25.
 
-**Status:** In progress since 2026-07-22. Phase 3 completed early, so the design gate started
-before the original 2026-08-24 plan; the target and due date remain unchanged.
+**Status:** Release closeout in progress since 2026-07-28. Phase 3 completed early, so Phase 4
+started on 2026-07-22 before the original 2026-08-24 plan; the target and due date remain
+unchanged.
 
 Publish an application-neutral adapter contract, fixture dictionaries, expected frames, and
 guidance compatible with `scripts/student_lab_layout.py` and `.student-lab-layout.json`.
@@ -146,15 +147,20 @@ contract is [`docs/architecture/utui-rename-contract.rst`](architecture/utui-ren
 4. Done in [#49](https://github.com/TheBitPoets/utui/issues/49) /
    [PR #50](https://github.com/TheBitPoets/utui/pull/50): complete Sphinx integration
    guides, reproducible images, and the versioned evidence matrix.
-5. Design approved in [#52](https://github.com/TheBitPoets/utui/issues/52) /
-   [PR #53](https://github.com/TheBitPoets/utui/pull/53); implementation is in progress under
-   parent [#51](https://github.com/TheBitPoets/utui/issues/51): migrate the maintained tree
-   atomically in [#54](https://github.com/TheBitPoets/utui/issues/54), rename the repository and
-   active remotes in [#55](https://github.com/TheBitPoets/utui/issues/55), then collect clean and
-   legacy-install evidence in [#56](https://github.com/TheBitPoets/utui/issues/56).
-6. After the verified rename baseline, link separately authorized consumer evidence.
-7. Run a documentation-only closeout before
-   publishing `v0.4.0` and closing the parent and milestone in the documented order.
+5. Done in [#51](https://github.com/TheBitPoets/utui/issues/51),
+   [#52](https://github.com/TheBitPoets/utui/issues/52), and
+   [PR #57](https://github.com/TheBitPoets/utui/pull/57): approve and complete the hard rename,
+   including the atomic maintained-tree migration, repository identity, clean-install evidence,
+   and immutable legacy comparison baseline.
+6. Done in consumer PRs
+   [#489](https://github.com/TheBitPoets/2cornot2c/pull/489),
+   [#493](https://github.com/TheBitPoets/2cornot2c/pull/493), and
+   [#495](https://github.com/TheBitPoets/2cornot2c/pull/495), with documentation closeout in
+   [#567](https://github.com/TheBitPoets/2cornot2c/pull/567): integrate the adapter and CLI,
+   preserve the legacy fallback and persisted layout state, and record no-skip Windows/Linux
+   Python 3.11-3.13 evidence.
+7. In progress in [#59](https://github.com/TheBitPoets/utui/issues/59): verify and publish
+   `v0.4.0`, then close the release child, parent, and milestone in the documented order.
 
 The normative contract is
 [`docs/architecture/phase-4-adapter-contracts.rst`](architecture/phase-4-adapter-contracts.rst).
@@ -213,8 +219,8 @@ sync with the parent issue's checklist and implementation traceability.
 | Project foundations v0.1 | Complete | 2026-07-20 | 2026-07-27 | Core scaffold | [#2](https://github.com/TheBitPoets/utui/issues/2) | Governance, docstrings, Sphinx, CI; merged in PRs #5 and #6 |
 | Phase 1 - Core rendering | Complete | 2026-07-20 | Pre-tracking | None | Pre-tracking | Initial ASCII rendering scaffold |
 | Interactive widgets v0.2 | Complete | 2026-07-21 | 2026-08-17 | Stable core API | [#7](https://github.com/TheBitPoets/utui/issues/7) | Released as [`v0.2.0`](https://github.com/TheBitPoets/utui/releases/tag/v0.2.0); terminal input and integration work deferred |
-| Terminal adapters v0.3 | Complete | 2026-07-22 | 2026-08-21 | v0.2 | [#24](https://github.com/TheBitPoets/utui/issues/24) | Completed 2026-07-22; versioned as `0.3.0`; tag and GitHub release follow the closeout merge; Phase 4 integration work deferred |
-| Integration-ready v0.4 | In progress | 2026-09-18 | 2026-09-25 | v0.3 and consumer availability | [#25](https://github.com/TheBitPoets/utui/issues/25) | Started early 2026-07-22 after v0.3; `utui` rename prerequisite #51; consumer implementation stays in `2cornot2c` |
+| Terminal adapters v0.3 | Complete | 2026-07-22 | 2026-08-21 | v0.2 | [#24](https://github.com/TheBitPoets/utui/issues/24) | Released as [`v0.3.0`](https://github.com/TheBitPoets/utui/releases/tag/v0.3.0); Phase 4 integration work deferred |
+| Integration-ready v0.4 | Release closeout | 2026-09-18 | 2026-09-25 | v0.3 and consumer availability | [#25](https://github.com/TheBitPoets/utui/issues/25) | Rename and consumer evidence complete; release verification and publication tracked by [#59](https://github.com/TheBitPoets/utui/issues/59) |
 | Release candidate v0.9 | Planned | 2026-10-16 | 2026-10-23 | v0.4 and integration evidence | [#26](https://github.com/TheBitPoets/utui/issues/26) | Candidate API freeze, packaging, hardening, complete docs |
 | Stable product v1.0 | Planned | 2026-11-06 | 2026-11-13 | v0.9 feedback window | [#27](https://github.com/TheBitPoets/utui/issues/27) | Stable API and verified `v1.0.0` release; PyPI is a separate decision gate |
 | Optional interaction | Deferred | None | None | Demonstrated need after v1.0 | To create only if approved | Mouse, drag/drop, tmux, and animation timing do not block v1.0 |

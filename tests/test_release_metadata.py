@@ -20,7 +20,7 @@ def _project_section() -> str:
     return match.group(1)
 
 
-def test_phase_3_version_metadata_is_synchronized() -> None:
+def test_phase_4_version_metadata_is_synchronized() -> None:
     """Keep package, Sphinx, and changelog versions aligned for the closeout."""
 
     project = _project_section()
@@ -29,11 +29,16 @@ def test_phase_3_version_metadata_is_synchronized() -> None:
     version = re.search(r'(?m)^version = "([^"]+)"$', project)
 
     assert version is not None
-    assert version.group(1) == "0.3.0"
+    assert version.group(1) == "0.4.0"
     assert sphinx["release"] == version.group(1)
     assert "## Unreleased\n" in changelog
+    assert "## 0.4.0 - 2026-07-28\n" in changelog
     assert "## 0.3.0 - 2026-07-21\n" in changelog
-    assert changelog.index("## Unreleased") < changelog.index("## 0.3.0")
+    assert (
+        changelog.index("## Unreleased")
+        < changelog.index("## 0.4.0")
+        < changelog.index("## 0.3.0")
+    )
 
 
 def test_runtime_dependency_list_remains_empty() -> None:

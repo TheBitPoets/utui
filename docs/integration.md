@@ -90,17 +90,16 @@ def student_screen(data: dict[str, object], collapsed: set[str], focus: str) -> 
     return Row([workspace, activity, guide], stack_when_narrow=True)
 ```
 
-The real adapter should create panels with the persisted identifiers `assignment`, `workspace`,
-`activity`, `support`, `help`, `report`, `tests`, `grading`, `runner`, and `guide`. It should
-project application dictionaries directly into neutral logical rows before building widgets. Parsing
-already-rendered headings is a rollout bridge only, not the approved adapter boundary.
+The merged consumer adapter creates panels with the persisted identifiers `assignment`,
+`workspace`, `activity`, `support`, `help`, `report`, `tests`, `grading`, `runner`, and `guide`.
+It projects application dictionaries directly into neutral logical rows before building widgets.
+Parsing already-rendered headings is a rollout bridge only, not the approved adapter boundary.
 
-At redraw time the existing CLI should read its own state, build the tree, call
-`render_terminal(tree, color=...)`, and decide how to clear and print. A future adapter can enter
-the library's `KeyReader`, map returned `KeyEvent` values to existing application commands, and
-poll `ResizeWatcher` after finite reads. Existing fallback commands without Alt/Ctrl must be
-retained. The loop, dictionaries, persistence, and redraw policy stay in `2cornot2c`; no change to
-`scripts/student_lab_layout.py` is required for this scaffold.
+At redraw time the existing CLI reads its own state, builds the tree, calls the selected renderer,
+and decides how to clear and print. Any later ``KeyReader`` adoption must still map returned
+``KeyEvent`` values to existing application commands and poll ``ResizeWatcher`` after finite reads.
+Existing fallback commands without Alt/Ctrl remain mandatory. The loop, dictionaries, persistence,
+and redraw policy stay in `2cornot2c`.
 
 The first adapter should pass explicit logical rows to ``ScrollView`` as above. If it later wraps
 text responsively, the application must recalculate ``content_height`` from the current width on
@@ -130,15 +129,18 @@ Do not depend on stacking a `Row` containing two pre-grouped columns: that would
 left group before the right group in the narrow frame for reasons unrelated to persisted order.
 Choose the wide or narrow tree explicitly from the current size.
 
-The actual migration should keep the existing text renderer as a feature/failure fallback. No
+The consumer migration keeps the existing text renderer as a feature/failure fallback. No
 byte-for-byte identity is promised, but ASCII markers, persisted meanings, no-overflow behavior,
 ANSI-independent geometry, and modifier-free commands must remain available.
 
-## Consumer evidence handoff
+## Consumer evidence
 
-Library CI proves only the synthetic reference adapter on supported Python versions and operating
-systems. Raw dictionary projection, `.student-lab-layout.json` round trips and invalid-file
-recovery, real command mappings, legacy fallback rollout, and manual Windows/Linux student-TUI
-acceptance remain pending in a separately authorized `2cornot2c` issue and pull request. Do not
-record those consumer results as passed from library CI.
+Library CI proves only the synthetic reference adapter. Separately, consumer
+[PR #489](https://github.com/TheBitPoets/2cornot2c/pull/489) implements raw dictionary projection
+and responsive frames; [PR #493](https://github.com/TheBitPoets/2cornot2c/pull/493) connects
+``auto|utui|legacy`` selection, layout state, resize, and fallback to the CLI; and
+[PR #495](https://github.com/TheBitPoets/2cornot2c/pull/495) records no-skip Windows/Linux Python
+3.11-3.13 CI. [PR #567](https://github.com/TheBitPoets/2cornot2c/pull/567) closes the consumer
+documentation trace. These automated consumer results do not move application ownership into the
+library and do not claim a new manual real-terminal session.
 

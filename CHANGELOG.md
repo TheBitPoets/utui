@@ -2,8 +2,11 @@
 
 ## Unreleased
 
+## 0.4.0 - 2026-07-28
+
 - Define the hard pre-v1 rename contract from `thebitlab-tui` / `thebitlab_tui` to `utui`,
-  preserving public symbols and behavior while rejecting a runtime compatibility shim.
+  preserving public symbols and behavior while rejecting a runtime compatibility shim; existing
+  installations must uninstall the former distribution before installing `utui`.
 - Implement the approved hard rename across the distribution, import package, documentation,
   examples, tests, repository skill, and maintained URLs, with an explicit uninstall-first guide.
 - Add a non-public executable student-dashboard reference adapter with revisioned synthetic
@@ -12,7 +15,11 @@
   resize, focus, collapse, scrolling, selection, modal overlays, ANSI input, and cross-platform
   example execution.
 - Add canonical Sphinx integration guidance, reproducible synthetic dashboard SVGs, and a
-  versioned Phase 4 evidence matrix that keeps pending consumer acceptance explicit.
+  versioned Phase 4 evidence matrix.
+- Record the separately owned `2cornot2c` adapter, CLI selection and fallback, persisted layout
+  handling, documentation closeout, and no-skip Windows/Linux Python 3.11-3.13 consumer evidence.
+- Keep the runtime dependency-free and the public exports, signatures, rendering, input, and
+  application-ownership boundaries compatible with the `0.3.0` API baseline.
 
 ## 0.3.0 - 2026-07-21
 

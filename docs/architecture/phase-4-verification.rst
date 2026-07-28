@@ -18,14 +18,18 @@ The evidence baseline is:
   <https://github.com/TheBitPoets/utui/pull/46>`_;
 * complete reference-adapter behavior matrix in PR `#48
   <https://github.com/TheBitPoets/utui/pull/48>`_;
+* Sphinx integration guidance and the initial evidence index in PR `#50
+  <https://github.com/TheBitPoets/utui/pull/50>`_;
 * merged library baseline ``dbc36eabbb47562a2977597da833e092dec9f2b4``;
 * synthetic fixture revision ``phase4-v2``; and
-* read-only consumer compatibility baseline
-  ``7a538d2edd1dca44c8f062888f508845f3441f1c``.
+* hard-rename completion in PR `#57 <https://github.com/TheBitPoets/utui/pull/57>`_ and merge
+  ``c38ec96c865f9ee4d2f20abaf63482d7930050fa``.
 
-The consumer baseline identifies what was inspected when the contract was designed. It is not a
-consumer integration result. The library test suite never imports, checks out, or vendors the
-consumer repository.
+The earlier read-only consumer compatibility baseline
+``7a538d2edd1dca44c8f062888f508845f3441f1c`` identifies what was inspected when the contract was
+designed; it is not the final integration result. The completed evidence below comes from the
+separately owned consumer repository. The library test suite never imports, checks out, or vendors
+that repository.
 
 Library evidence matrix
 -----------------------
@@ -126,8 +130,8 @@ Run the library-side evidence from the repository root:
    git diff --check
 
 These commands verify synthetic frames and the approved one-way boundary. They do not read
-``.student-lab-layout.json``, exercise consumer dictionaries, or replace a real consumer
-integration.
+``.student-lab-layout.json`` or exercise consumer dictionaries, and they do not rerun the
+separately recorded consumer integration.
 
 Versioned evidence files
 ------------------------
@@ -149,42 +153,70 @@ The matrix is protected by repository-relative paths so moved or missing evidenc
   ``tests/test_public_api_docs.py``, ``tests/test_phase4_contract.py``, and
   ``tests/test_docs_assets.py``.
 
-Consumer evidence handoff
--------------------------
+Consumer evidence
+-----------------
 
-The following evidence remains **PENDING** and must not be recorded as PASS until separately
-authorized work is completed in the consumer repository:
+The consumer work was completed separately in ``TheBitPoets/2cornot2c``. These records prove the
+integration without moving application dictionaries, persistence, commands, output, or redraw
+ownership into this library:
 
 .. list-table:: Consumer-owned integration evidence
    :header-rows: 1
    :widths: 29 17 54
 
    * - Evidence
-     - Current status
-     - Required future record
+     - Status
+     - Consumer-owned record
    * - Raw application-dictionary projection
-     - PENDING
-     - Consumer issue and PR, exact commit, and projection tests for all ten stable identifiers
+     - Automated PASS
+     - ``TheBitPoets/2cornot2c#488`` / PR `#489
+       <https://github.com/TheBitPoets/2cornot2c/pull/489>`__ / merge
+       ``221d93780b30276160820a4b13fc4fc38a744d96``; projection tests cover all ten stable
+       identifiers and neutral unavailable values
    * - ``.student-lab-layout.json`` round trips and invalid-file fallback
-     - PENDING
-     - Consumer tests for load, normalization, migration policy, atomic save, and failure fallback
+     - Automated PASS
+     - ``TheBitPoets/2cornot2c#488`` / PR #489 and ``TheBitPoets/2cornot2c#492`` / PR `#493
+       <https://github.com/TheBitPoets/2cornot2c/pull/493>`__ / merge
+       ``852e3a0834f75f88da68f6ee6688878ff1015796``; normalized layout state remains consumer-owned
    * - Existing command mapping and modifier-free alternatives
-     - PENDING
-     - Consumer tests and manual confirmation without moving command ownership into the library
+     - Automated PASS
+     - ``TheBitPoets/2cornot2c#492`` / PR `#493
+       <https://github.com/TheBitPoets/2cornot2c/pull/493>`__ / merge
+       ``852e3a0834f75f88da68f6ee6688878ff1015796``; the CLI retains modifier-free commands and owns
+       dispatch
    * - Legacy ASCII renderer rollout and failure fallback
-     - PENDING
-     - Consumer PR and manual evidence that the previous renderer remains selectable or recoverable
+     - Automated PASS
+     - ``TheBitPoets/2cornot2c#492`` / PR #493; explicit ``auto|utui|legacy`` selection and
+       failure fallback are covered by consumer tests
    * - Windows student-TUI integration
-     - PENDING
-     - Date, Windows version, terminal, shell, Python version, library commit or tag, consumer
-       commit or PR, fixture revision, result, and notes
+     - Consumer CI PASS
+     - ``TheBitPoets/2cornot2c#494`` / PR `#495
+       <https://github.com/TheBitPoets/2cornot2c/pull/495>`__ / merge
+       ``a626417ec822eaf7cd1f4b2d6ba4058488968534``; no-skip consumer run `30176994325
+       <https://github.com/TheBitPoets/2cornot2c/actions/runs/30176994325>`__ passed on Windows with
+       Python 3.11--3.13
    * - Linux student-TUI integration
-     - PENDING
-     - Date, distribution, terminal, shell, Python version, library commit or tag, consumer commit
-       or PR, fixture revision, result, and notes
+     - Consumer CI PASS
+     - ``TheBitPoets/2cornot2c#494`` / PR #495 / merge
+       ``a626417ec822eaf7cd1f4b2d6ba4058488968534``; the same no-skip run `30176994325
+       <https://github.com/TheBitPoets/2cornot2c/actions/runs/30176994325>`__ passed on Linux with
+       Python 3.11--3.13
 
-When that work is authorized, parent issue #25 records the exact library tag or commit, consumer
-commit or PR, fixture revision, and manual Windows/Linux results. The consumer continues to own
-application dictionaries, persistence, commands, the event loop, terminal clearing and printing,
-redraw timing, and the legacy fallback. This page must be updated through a focused evidence
-change; pending rows must never be inferred from library CI.
+Consumer documentation closeout is recorded by ``TheBitPoets/2cornot2c#562``, PR `#567
+<https://github.com/TheBitPoets/2cornot2c/pull/567>`__, and merge
+``0bebc0a895bef564a55ca5256e1ceb98d9f5192e``. The consumer continues to own application
+dictionaries, persistence, commands, the event loop, terminal clearing and printing, redraw
+timing, and the legacy fallback. ``Consumer CI PASS`` is automated evidence on hosted Windows and
+Linux runners; it is not a claim of a new manual real-terminal session.
+
+Release boundary
+----------------
+
+The ``0.4.0`` metadata, changelog, migration guide, and consumer evidence are prepared by issue
+`#59 <https://github.com/TheBitPoets/utui/issues/59>`_. No tag or GitHub Release is evidence until
+all automated gates and package builds pass, CI is green, and two consecutive clean review rounds
+refer to the same HEAD. The closeout PR must merge first. Then maintainers verify CI on its exact
+``master`` merge commit, create annotated tag ``v0.4.0`` on that commit, publish a matching GitHub
+Release using the ``0.4.0`` changelog section, verify the tag and release, close #59, close parent
+#25, and finally close milestone ``Integration-ready v0.4``. PyPI publication and attached binary
+assets remain outside this release.

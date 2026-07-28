@@ -67,10 +67,13 @@ state owned by the consuming application.
 
 ## Student TUI strategy
 
-An adapter in `2cornot2c` will map each existing domain dictionary to a `Panel` containing labels,
-then compose the panels with `Row` and `Column`. Focus and collapsed state remain application
-state passed into widget constructors. This repository never imports the student application;
-dependency direction is one-way from the application to `utui`.
+The adapter merged in `2cornot2c` maps each existing domain dictionary to library widgets and
+composes the responsive dashboard while focus and collapsed state remain application-owned.
+Consumer PRs [#489](https://github.com/TheBitPoets/2cornot2c/pull/489),
+[#493](https://github.com/TheBitPoets/2cornot2c/pull/493), and
+[#495](https://github.com/TheBitPoets/2cornot2c/pull/495) record the implementation and
+cross-platform evidence. This repository never imports the student application; dependency
+direction remains one-way from the application to `utui`.
 
 Animations are intentionally absent. If later justified, they can be represented as pure
 sequences of widget trees or frames while timing remains the application's responsibility.
