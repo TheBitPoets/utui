@@ -109,9 +109,9 @@ Formal milestone closeout and `v0.3.0` publication are tracked by
 
 **Internal target:** 2026-09-18. **GitHub due date:** 2026-09-25.
 
-**Status:** Release closeout in progress since 2026-07-28. Phase 3 completed early, so Phase 4
-started on 2026-07-22 before the original 2026-08-24 plan; the target and due date remain
-unchanged.
+**Status:** Completed on 2026-07-28 with the verified `v0.4.0` release. Phase 3 completed early,
+so Phase 4 started on 2026-07-22 before the original 2026-08-24 plan and finished ahead of the
+original target.
 
 Publish an application-neutral adapter contract, fixture dictionaries, expected frames, and
 guidance compatible with `scripts/student_lab_layout.py` and `.student-lab-layout.json`.
@@ -159,8 +159,10 @@ contract is [`docs/architecture/utui-rename-contract.rst`](architecture/utui-ren
    [#567](https://github.com/TheBitPoets/2cornot2c/pull/567): integrate the adapter and CLI,
    preserve the legacy fallback and persisted layout state, and record no-skip Windows/Linux
    Python 3.11-3.13 evidence.
-7. In progress in [#59](https://github.com/TheBitPoets/utui/issues/59): verify and publish
-   `v0.4.0`, then close the release child, parent, and milestone in the documented order.
+7. Done in [#59](https://github.com/TheBitPoets/utui/issues/59) /
+   [PR #60](https://github.com/TheBitPoets/utui/pull/60): verify and publish
+   [`v0.4.0`](https://github.com/TheBitPoets/utui/releases/tag/v0.4.0), then close the release
+   child, parent, and milestone in the documented order.
 
 The normative contract is
 [`docs/architecture/phase-4-adapter-contracts.rst`](architecture/phase-4-adapter-contracts.rst).
@@ -172,16 +174,37 @@ authorization.
 
 **Internal target:** 2026-10-16. **GitHub due date:** 2026-10-23.
 
+**Status:** Consumer-driven API design started early on 2026-07-28; the target and due date remain
+unchanged.
+
 Freeze the candidate public API, audit compatibility, harden behavior discovered through real
 integration, validate clean source and wheel installations, and complete API, architecture,
 user/developer, troubleshooting, example, image, support, versioning, and release-runbook
-documentation. No speculative feature work enters this milestone.
+documentation.
+
+The installer integration revealed one concrete pre-freeze gap: wrapped text cannot use
+``ScrollView`` without knowing the final layout width in advance. A generic, pure ``TextView`` is
+therefore admitted as demonstrated consumer work, not as a speculative product area. Its contract
+must be approved in [#61](https://github.com/TheBitPoets/utui/issues/61) before implementation.
+No other new widget enters the milestone without equivalent consumer evidence and a separate
+design gate.
 
 Exit requires no known P0/P1 finding, an explicit waiver for any deferred P2, zero runtime
 dependencies, complete automated/manual platform evidence, two clean review rounds, and a
 published `v0.9.0` release that starts the bounded feedback window.
 
 Tracked by [parent issue #26](https://github.com/TheBitPoets/utui/issues/26).
+
+#### Phase 5 delivery sequence
+
+1. In progress in [#61](https://github.com/TheBitPoets/utui/issues/61): approve the additive
+   ``TextView`` API, caller-owned state, width-dependent measurement, ASCII indicator, clipping,
+   compatibility, and verification contracts.
+2. After design approval, implement ``TextView`` in a separate issue and draft PR with
+   deterministic snapshots, Sphinx reference, guides, and a consumer-owned example.
+3. Audit and freeze the complete candidate public API, including the approved widget.
+4. Complete distribution, cross-platform, documentation, and release-runbook verification.
+5. Publish ``v0.9.0`` and start the bounded feedback window.
 
 ### Phase 6 - Stable product v1.0
 
@@ -220,8 +243,8 @@ sync with the parent issue's checklist and implementation traceability.
 | Phase 1 - Core rendering | Complete | 2026-07-20 | Pre-tracking | None | Pre-tracking | Initial ASCII rendering scaffold |
 | Interactive widgets v0.2 | Complete | 2026-07-21 | 2026-08-17 | Stable core API | [#7](https://github.com/TheBitPoets/utui/issues/7) | Released as [`v0.2.0`](https://github.com/TheBitPoets/utui/releases/tag/v0.2.0); terminal input and integration work deferred |
 | Terminal adapters v0.3 | Complete | 2026-07-22 | 2026-08-21 | v0.2 | [#24](https://github.com/TheBitPoets/utui/issues/24) | Released as [`v0.3.0`](https://github.com/TheBitPoets/utui/releases/tag/v0.3.0); Phase 4 integration work deferred |
-| Integration-ready v0.4 | Release closeout | 2026-09-18 | 2026-09-25 | v0.3 and consumer availability | [#25](https://github.com/TheBitPoets/utui/issues/25) | Rename and consumer evidence complete; release verification and publication tracked by [#59](https://github.com/TheBitPoets/utui/issues/59) |
-| Release candidate v0.9 | Planned | 2026-10-16 | 2026-10-23 | v0.4 and integration evidence | [#26](https://github.com/TheBitPoets/utui/issues/26) | Candidate API freeze, packaging, hardening, complete docs |
+| Integration-ready v0.4 | Complete | 2026-07-28 | 2026-09-25 | v0.3 and consumer availability | [#25](https://github.com/TheBitPoets/utui/issues/25) | Released as [`v0.4.0`](https://github.com/TheBitPoets/utui/releases/tag/v0.4.0); installer feedback informs the v0.9 design gate |
+| Release candidate v0.9 | Design gate in progress | 2026-10-16 | 2026-10-23 | v0.4 and integration evidence | [#26](https://github.com/TheBitPoets/utui/issues/26) | Consumer-driven `TextView` contract in [#61](https://github.com/TheBitPoets/utui/issues/61), then candidate API freeze, packaging, hardening, and complete docs |
 | Stable product v1.0 | Planned | 2026-11-06 | 2026-11-13 | v0.9 feedback window | [#27](https://github.com/TheBitPoets/utui/issues/27) | Stable API and verified `v1.0.0` release; PyPI is a separate decision gate |
 | Optional interaction | Deferred | None | None | Demonstrated need after v1.0 | To create only if approved | Mouse, drag/drop, tmux, and animation timing do not block v1.0 |
 
