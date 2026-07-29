@@ -95,8 +95,10 @@ cannot fit, clipping wins over horizontal overflow.
 Modal minimum dimensions are soft too. Below seven columns the literal `[x]` prefix clips
 deterministically, while the frame remains inside its assigned rectangle.
 
-See `docs/architecture.md`, `docs/integration.md`, `docs/roadmap.md`, and the
-[hard-rename guide](docs/user-guide/migration-to-utui.rst) for design and migration details.
+See `docs/architecture.md`, `docs/integration.md`, `docs/roadmap.md`, the
+[library comparison](docs/library-comparison.md), and the
+[hard-rename guide](docs/user-guide/migration-to-utui.rst) for design, positioning, and migration
+details.
 
 ## Documentation
 

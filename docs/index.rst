@@ -21,3 +21,11 @@ It targets Python 3.11+ on Windows and Linux without owning an event loop or app
 
 Repository governance is documented separately in
 ``docs/it/00-regole-operative.md`` because it is contributor policy rather than library usage.
+
+Project positioning
+-------------------
+
+The repository also maintains an Italian `comparison with other Python TUI libraries
+<https://github.com/TheBitPoets/utui/blob/master/docs/library-comparison.md>`__. It explains the
+different scope of uTUI, Rich, Textual, Urwid, prompt_toolkit, asciimatics, PyTermGUI, and
+cur_tools without adding a Markdown parser to the documentation toolchain.

@@ -197,9 +197,10 @@ Tracked by [parent issue #26](https://github.com/TheBitPoets/utui/issues/26).
 
 #### Phase 5 delivery sequence
 
-1. In progress in [#61](https://github.com/TheBitPoets/utui/issues/61): approve the additive
-   ``TextView`` API, caller-owned state, width-dependent measurement, ASCII indicator, clipping,
-   compatibility, and verification contracts.
+1. Done in [#61](https://github.com/TheBitPoets/utui/issues/61) /
+   [PR #62](https://github.com/TheBitPoets/utui/pull/62): approve the additive ``TextView`` API,
+   caller-owned state, width-dependent measurement, ASCII indicator, clipping, compatibility,
+   and verification contracts.
 2. After design approval, implement ``TextView`` in a separate issue and draft PR with
    deterministic snapshots, Sphinx reference, guides, and a consumer-owned example.
 3. Audit and freeze the complete candidate public API, including the approved widget.
@@ -221,16 +222,113 @@ close only after the verified `v1.0.0` release.
 
 Tracked by [parent issue #27](https://github.com/TheBitPoets/utui/issues/27).
 
-## Optional work after v1.0
+## Product extensions after v1.0
+
+The following sequence records the product direction approved on 2026-07-22. It deliberately does
+not expand the scope or move the dates of the v1.0 path. Dates are planning forecasts and must be
+revalidated after the v1.0 feedback window before live milestones and parent issues are created.
+
+These extensions keep the v1 contracts: rendering remains pure, state and redraw timing remain
+caller-owned, terminal adapters remain separate, and runtime dependencies remain zero. The core
+will not expose a blocking `readline()` or take ownership of an event loop. Line editing is instead
+modeled as pure `KeyEvent` reduction plus ASCII widgets rendered by the existing pipeline.
+
+Every phase starts with a design issue before public names or signatures are approved. Defaults
+must remain backward compatible, and all visual behavior requires deterministic wide, narrow,
+tiny, ANSI, and `no-color` snapshots.
+
+### Phase 7 - Presentation primitives v1.1
+
+**Internal target:** 2026-12-04. **Candidate GitHub due date:** 2026-12-11.
+
+Add the smallest generally useful presentation primitives inspired by terminal renderers without
+copying their output lifecycle:
+
+- titled and aligned dividers through an additive `Divider` contract;
+- a `Padding` wrapper that clips safely when insets exceed the available rectangle;
+- an `Align` wrapper with explicit horizontal and vertical behavior;
+- a pure ASCII `ProgressBar` whose completed and total values are supplied by the caller;
+- additive `Panel` subtitle, content-padding, or title-alignment options only when the design gate
+  demonstrates a concrete use case and preserves existing defaults.
+
+Exit requires approved sizing and narrow-terminal contracts, stable visible widths, zero implicit
+timers or refresh, public docstrings and Sphinx reference, executable examples, and Windows/Linux
+evidence. `Table`, `Tree`, styled-text spans, markup, Markdown, syntax highlighting, and managed
+live output remain outside this phase.
+
+### Phase 8 - Minimal line editing v1.2
+
+**Internal target:** 2027-01-15. **Candidate GitHub due date:** 2027-01-22.
+
+Provide readline-like editing primitives without implementing a blocking prompt session:
+
+- additive normalized keys for Backspace, Delete, Home, and End;
+- immutable caller-owned line state and a pure `KeyEvent -> state + action` reducer;
+- a `TextInput` widget with prompt, placeholder, default value, and an ASCII-visible cursor;
+- stable horizontal viewport behavior that keeps the cursor visible without overflowing;
+- optional `*` masking for password presentation;
+- synchronous validation on submit with an ASCII error message and optional cursor position.
+
+Submit and cancel are actions returned to the application. The application owns accepted values,
+domain validation, commands, persistence, focus, and loop policy. Multiline editing, OS clipboard,
+Vi/Emacs modes, mouse input, asynchronous validation, and syntax highlighting are explicitly
+deferred.
+
+### Phase 9 - Assisted input v1.3
+
+**Internal target:** 2027-02-12. **Candidate GitHub due date:** 2027-02-19.
+
+Add deterministic assistance around the v1.2 line editor:
+
+- caller-owned in-memory history navigation with draft restoration;
+- synchronous prefix completion from caller-provided candidates;
+- a single-column ASCII completion menu rendered below the input inside its assigned rectangle;
+- explicit active-item, accept, next, previous, and close behavior;
+- collision rules for narrow and short terminals, including vertical clipping;
+- modifier-free commands for every required workflow.
+
+When the completion menu is open, it owns Up/Down navigation before history. File-backed history
+and slow completion providers remain application responsibilities. Free-floating overlays, fuzzy
+ranking, nested completion, asynchronous completion, history search, and auto-suggest remain
+deferred until usage evidence justifies their contracts.
+
+### Phase 10 - ASCII data views v1.4
+
+**Internal target:** 2027-03-12. **Candidate GitHub due date:** 2027-03-19.
+
+Add two read-mostly data views with deliberately bounded contracts:
+
+- an ASCII `Table` MVP with optional header, left/center/right alignment, fixed or proportional
+  columns, minimum and maximum widths, wrap or stable `...` truncation, optional row separators,
+  and vertical clipping;
+- a static ASCII `Tree` whose labels and expanded state are supplied by the caller, with stable
+  guide characters, depth clipping, and narrow-terminal behavior;
+- a design decision, but no automatic commitment, for a responsive `Flow` layout after intrinsic
+  measurement needs are demonstrated by repeated items such as badges.
+
+Nested tables, arbitrary markup, automatic data inspection, filesystem access, HTML/SVG export,
+and application-specific models are out of scope. The student application may map its own test,
+grading, report, runner, and workspace dictionaries to these widgets through its adapter.
+
+## Deferred optional work
 
 - mouse support;
 - drag and drop;
 - tmux-specific behavior;
 - animation scheduling or timing.
+- multiline editing and soft-wrap cursor navigation;
+- fuzzy or nested completion and history auto-suggest;
+- incremental history search;
+- complete Vi or Emacs editing modes;
+- operating-system clipboard integration;
+- asynchronous completion or validation;
+- Markdown, syntax highlighting, pretty-printing, traceback, or logging renderers;
+- managed `Live`/`Console` output, markup parsing, or automatic refresh.
 
-These items have no date and do not block v1.0. They require a demonstrated consumer need and a
-new design gate. Applications can already render successive caller-provided ASCII frames; timing,
-scheduling, and cancellation remain application-owned.
+These items have no date and do not block the stable core or planned product extensions. They
+require a demonstrated consumer need and a new design gate. Applications can already render
+successive caller-provided ASCII frames; timing, scheduling, and cancellation remain
+application-owned.
 
 ## Milestone register
 
@@ -244,7 +342,11 @@ sync with the parent issue's checklist and implementation traceability.
 | Interactive widgets v0.2 | Complete | 2026-07-21 | 2026-08-17 | Stable core API | [#7](https://github.com/TheBitPoets/utui/issues/7) | Released as [`v0.2.0`](https://github.com/TheBitPoets/utui/releases/tag/v0.2.0); terminal input and integration work deferred |
 | Terminal adapters v0.3 | Complete | 2026-07-22 | 2026-08-21 | v0.2 | [#24](https://github.com/TheBitPoets/utui/issues/24) | Released as [`v0.3.0`](https://github.com/TheBitPoets/utui/releases/tag/v0.3.0); Phase 4 integration work deferred |
 | Integration-ready v0.4 | Complete | 2026-07-28 | 2026-09-25 | v0.3 and consumer availability | [#25](https://github.com/TheBitPoets/utui/issues/25) | Released as [`v0.4.0`](https://github.com/TheBitPoets/utui/releases/tag/v0.4.0); installer feedback informs the v0.9 design gate |
-| Release candidate v0.9 | Design gate in progress | 2026-10-16 | 2026-10-23 | v0.4 and integration evidence | [#26](https://github.com/TheBitPoets/utui/issues/26) | Consumer-driven `TextView` contract in [#61](https://github.com/TheBitPoets/utui/issues/61), then candidate API freeze, packaging, hardening, and complete docs |
+| Release candidate v0.9 | Implementation planned | 2026-10-16 | 2026-10-23 | v0.4 and integration evidence | [#26](https://github.com/TheBitPoets/utui/issues/26) | `TextView` contract approved in [#61](https://github.com/TheBitPoets/utui/issues/61) / PR #62; implementation precedes candidate API freeze, packaging, hardening, and complete docs |
 | Stable product v1.0 | Planned | 2026-11-06 | 2026-11-13 | v0.9 feedback window | [#27](https://github.com/TheBitPoets/utui/issues/27) | Stable API and verified `v1.0.0` release; PyPI is a separate decision gate |
-| Optional interaction | Deferred | None | None | Demonstrated need after v1.0 | To create only if approved | Mouse, drag/drop, tmux, and animation timing do not block v1.0 |
+| Presentation primitives v1.1 | Candidate | 2026-12-04 | 2026-12-11 | v1.0 feedback and design gate | To create after v1.0 | Divider title, `Padding`, `Align`, pure `ProgressBar`; no managed output |
+| Minimal line editing v1.2 | Candidate | 2027-01-15 | 2027-01-22 | v1.1 and input design gate | To create after v1.1 | Pure line reducer, `TextInput`, ASCII cursor, viewport, masking, validation |
+| Assisted input v1.3 | Candidate | 2027-02-12 | 2027-02-19 | v1.2 line state | To create after v1.2 | In-memory history, prefix completion, single-column ASCII menu |
+| ASCII data views v1.4 | Candidate | 2027-03-12 | 2027-03-19 | v1.3 and measurement design | To create after v1.3 | Bounded `Table` and static `Tree`; `Flow` remains a decision only |
+| Optional interaction | Deferred | None | None | Demonstrated need after planned extensions | To create only if approved | Mouse, drag/drop, tmux, advanced editing/completion, managed animation |
 
